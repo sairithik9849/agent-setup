@@ -9,8 +9,11 @@ The live files are in `~/.claude`, `~/.agents` and `~/.config`. This repo holds 
 This repo is public. `CLAUDE.local.md`, which is not committed, lists what to strip from the copies. If that file is missing, stop and ask me.
 
 1. Copy these from `~/.claude` to the repo root: `CLAUDE.md`, `settings.json`, `keybindings.json`, `statusline-command.sh`, `statusline-selftest.sh`, `subagent-statusline.sh`, `hooks/`, `mods/`, `themes/` and `skills/`. Skip `mods/*/.claude-plugin/types`, `skills/.trash` and `skills/synced`.
-2. Copy `~/.agents/skills` to `agents/skills`, and `~/.agents/.skill-lock.json` to `agents/skill-lock.json`. Keep symlinks as symlinks.
-3. Run `git log -1` in both clones under `~/.agents/sources` and update the commits listed under [Skill sources](#skill-sources). If a clone has local edits, tell me.
+2. Copy `~/.agents/skills` to `agents/skills`, and `~/.agents/.skill-lock.json` to `agents/skill-lock.json`.
+3. Most live skills are symlinks. Commit the real files behind them, never the links (`rsync -aL`). Two groups of skills also read files outside their own folders, so copy these too:
+   - The five `*-tools.md` files that PStack's `how`, `why` and `teach` read. They go in `poteto-mode/references`, inside both `skills/` and `agents/skills/`.
+   - Matt's `skills/productivity/teach` folder, which `teach-lesson` reads. It goes in `agents/sources/matt-pocock`.
+   - Then update the commits under [Skill sources](#skill-sources).
 4. From `~/.config/herdr-app`, copy these to `herdr/app`:
    - `keys.json` and `settings.json`
    - every layout and mod that has no entry in `installed.json`, because Herdr installs the others itself
@@ -32,8 +35,8 @@ Before copying over a file that already exists, show me the difference.
 1. If the username is not `sai`, replace `/Users/sai` in `settings.json`, `statusline-selftest.sh` and `skills/model-chat/SKILL.md`.
 2. Install the Xcode command line tools, `jq` and `node`. The status lines and several Herdr mods need them.
 3. Copy the root files and folders from sync step 1 to `~/.claude`.
-4. Copy `agents/skills` to `~/.agents/skills`, and `agents/skill-lock.json` to `~/.agents/.skill-lock.json`.
-5. Clone both [skill sources](#skill-sources). Then check that every symlink in `~/.claude/skills` and `~/.agents/skills` resolves.
+4. Copy `agents/skills` to `~/.agents/skills`, and `agents/sources` to `~/.agents/sources`.
+5. Copy `agents/skill-lock.json` to `~/.agents/.skill-lock.json`.
 6. Start Claude Code. It reinstalls the plugins that `settings.json` lists.
 7. Install Herdr with `curl -fsSL https://releases.herdr.dev/app/install.sh | sh`. It goes in `~/Applications`, where the light icon mod looks for it. Open it once, wait for the welcome screen, and quit it.
 8. Copy the contents of `herdr/app` into `~/.config/herdr-app`, without deleting what is there.
@@ -61,10 +64,10 @@ On 2026-12-25, Claude tested opening Herdr, steps 8 to 10 and step 13 in a separ
 
 ## Skill sources
 
-Most skills are symlinks into two git clones.
+The skills here are full copies, so a restore downloads nothing. To update one, copy the newer version from its repo.
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) goes in `~/.agents/sources/matt-pocock`, at commit `4cf254eb8ad1036500595515332f8b3030c25cce`.
-- [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) goes in `~/.agents/sources/pstack`, at commit `843f044e93e711ab78a4dbbf617570ca0873f676`.
+- [mattpocock/skills](https://github.com/mattpocock/skills), copied at commit `4cf254eb8ad1036500595515332f8b3030c25cce`
+- [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), copied at commit `843f044e93e711ab78a4dbbf617570ca0873f676`
 
 ## Other people's work
 
