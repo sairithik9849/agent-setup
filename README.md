@@ -4,8 +4,6 @@ My Claude Code and Herdr setup, saved here so I can move to a new Mac without st
 
 ![Herdr with two project folders, four agents, a terminal and a list of code changes](screenshot.png)
 
-*My Herdr layout. The projects in the picture are made up.*
-
 [Claude Code](https://claude.com/claude-code) is the AI assistant I write code with. [Herdr](https://herdr.dev) is the app I run it in.
 
 ## What's here
