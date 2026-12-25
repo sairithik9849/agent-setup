@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "skills": {
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8",
+      "pluginName": "humanizer",
+      "installedAt": "2026-09-29T21:07:25.343Z",
+      "updatedAt": "2026-09-29T21:07:25.343Z"
+    },
+    "beautify-github-readme": {
+      "source": "oil-oil/beautify-github-readme",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/oil-oil/beautify-github-readme.git",
+      "skillPath": "skills/beautify-github-readme/SKILL.md",
+      "skillFolderHash": "1471d250282c4031f7d8ca323e171532a3da67ed",
+      "installedAt": "2026-10-23T16:41:50.976Z",
+      "updatedAt": "2026-10-23T16:41:50.976Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "claude-code"
+  ]
+}

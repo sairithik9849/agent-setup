@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach Lesson"
+  short_description: "Learn a topic over several sessions"
+policy:
+  allow_implicit_invocation: false

@@ -2,7 +2,7 @@
 input=$(cat)
 
 # Debug: capture raw JSON once so we can inspect actual field names
-echo "$input" > /tmp/statusline-debug.json 2>/dev/null
+echo "$input" > "${STATUSLINE_DEBUG:-/tmp/statusline-debug.json}" 2>/dev/null
 
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // ""')
 # Handle both Unix (/) and Windows (\) path separators
@@ -20,14 +20,35 @@ model=$(echo "$input" | jq -r '
 
 effort=$(echo "$input" | jq -r '.effort.level // empty')
 
-used=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
-input_tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // empty')
+# Fraction of the model's context window, not of used_percentage. Since CC 2.1.336 that field
+# is measured against the auto-compact window instead (400k, not the 1M this payload also
+# reports), which made it disagree with subagent rows that divide by context_window_size.
+# Floor, not round: subagent-statusline.sh uses bash integer division, and round here would
+# print 16% where an agent row prints 15% for the same tokens. Also guards floats, which the
+# schema types these as and bash arithmetic rejects.
+used=$(echo "$input" | jq -r '
+  (.context_window.total_input_tokens // empty) as $t
+  | (.context_window.context_window_size // empty) as $w
+  | if ($t | type) == "number" and ($w | type) == "number" and $w > 0
+      then (($t * 100 / $w) | floor | [., 0] | max | [., 100] | min)
+      else empty end
+')
+input_tokens=$(echo "$input" | jq -r '
+  .context_window.total_input_tokens // empty
+  | if type == "number" then floor else empty end
+')
 
 five_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 week_pct=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
 
-five_resets_at=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
-week_resets_at=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
+five_resets_at=$(echo "$input" | jq -r '
+  .rate_limits.five_hour.resets_at // empty
+  | if type == "number" then floor else empty end
+')
+week_resets_at=$(echo "$input" | jq -r '
+  .rate_limits.seven_day.resets_at // empty
+  | if type == "number" then floor else empty end
+')
 
 now=$(date +%s)
 

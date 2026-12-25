@@ -1,0 +1,12 @@
+// osascript -l JavaScript set-icon.jxa <path to Herdr.app>
+ObjC.import('AppKit');
+function run([app]) {
+  const exists = (path) => $.NSFileManager.defaultManager.fileExistsAtPath(path);
+  const light = app + '/Contents/Resources/Herdr.icns';
+  if (!exists(light)) throw new Error('No icon at ' + light);
+  // macOS keeps an app's custom icon in this file. Any custom icon counts, so one you pick yourself stays.
+  if (exists(app + '/Icon\r')) return 'already set';
+  const image = $.NSImage.alloc.initWithContentsOfFile(light);
+  if (!$.NSWorkspace.sharedWorkspace.setIconForFileOptions(image, app, 0)) throw new Error('macOS refused to change ' + app);
+  return 'set';
+}

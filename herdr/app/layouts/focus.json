@@ -1,0 +1,412 @@
+{
+  "id": "root",
+  "type": "column",
+  "children": [
+    {
+      "id": "body",
+      "type": "row",
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "children": [
+            {
+              "id": "brand",
+              "type": "block",
+              "content": {
+                "mod": "sidebar-foot",
+                "props": {
+                  "brand": true
+                }
+              },
+              "size": {
+                "px": 46
+              },
+              "window_drag": true
+            },
+            {
+              "id": "sidebar-search",
+              "type": "block",
+              "content": {
+                "mod": "sidebar-foot",
+                "props": {
+                  "search": true
+                }
+              },
+              "size": {
+                "px": 36
+              }
+            },
+            {
+              "id": "sidebar-lists",
+              "type": "column",
+              "children": [
+                {
+                  "id": "spaces",
+                  "type": "block",
+                  "content": {
+                    "mod": "space-folders"
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90
+                },
+                {
+                  "id": "agents",
+                  "type": "block",
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "agents"
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90
+                }
+              ],
+              "divider": {
+                "width": 1,
+                "color": "border",
+                "hover": "accent",
+                "active": "accent"
+              }
+            },
+            {
+              "id": "sidebar-footer",
+              "type": "block",
+              "content": {
+                "mod": "sidebar-foot"
+              },
+              "size": {
+                "px": 48
+              }
+            }
+          ],
+          "size": {
+            "px": 268
+          },
+          "min": 44,
+          "max": 480,
+          "background": "chrome",
+          "resizable": false
+        },
+        {
+          "id": "work",
+          "type": "column",
+          "children": [
+            {
+              "id": "topbar",
+              "type": "row",
+              "children": [
+                {
+                  "id": "tabs",
+                  "type": "block",
+                  "content": {
+                    "mod": "tabs-plus",
+                    "props": {
+                      "panel_buttons": false
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "window_drag": true
+                },
+                {
+                  "id": "layout-switch",
+                  "type": "block",
+                  "content": {
+                    "mod": "layout-switch",
+                    "props": {
+                      "labels": {
+                        "overview": "Overview",
+                        "focus": "Focus"
+                      },
+                      "order": [
+                        "overview",
+                        "focus"
+                      ],
+                      "hide": [
+                        "focus",
+                        "main",
+                        "overview",
+                        "terminals",
+                        "win98"
+                      ],
+                      "panel": "panel"
+                    }
+                  },
+                  "size": {
+                    "px": 46
+                  },
+                  "window_drag": true
+                }
+              ],
+              "size": {
+                "px": 42
+              },
+              "resizable": false
+            },
+            {
+              "id": "center",
+              "type": "stack",
+              "children": [
+                {
+                  "id": "work-body",
+                  "type": "row",
+                  "children": [
+                    {
+                      "id": "main",
+                      "type": "block",
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "header": {
+                            "content": {
+                              "mod": "pane"
+                            },
+                            "reveal": "always",
+                            "height": 30,
+                            "position": "top"
+                          },
+                          "background": "background",
+                          "border": {
+                            "width": 1,
+                            "color": "border"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "accent"
+                          },
+                          "radius": 10,
+                          "gap": 8,
+                          "lone": true
+                        }
+                      }
+                    }
+                  ],
+                  "padding": 8,
+                  "gap": 8
+                },
+                {
+                  "id": "team",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "team-view",
+                      "type": "block",
+                      "content": {
+                        "mod": "agent-team",
+                        "props": {
+                          "page": true
+                        }
+                      },
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "radius": 10
+                    }
+                  ],
+                  "padding": 8
+                }
+              ],
+              "active": "work-body"
+            }
+          ],
+          "resizable": false
+        },
+        {
+          "id": "panel",
+          "type": "column",
+          "children": [
+            {
+              "id": "panel-body",
+              "type": "stack",
+              "children": [
+                {
+                  "id": "files",
+                  "type": "block",
+                  "content": {
+                    "mod": "files-plus"
+                  }
+                },
+                {
+                  "id": "inspector",
+                  "type": "block",
+                  "content": {
+                    "mod": "agent-inspector"
+                  }
+                },
+                {
+                  "id": "changes",
+                  "type": "block",
+                  "content": {
+                    "mod": "changes-plus"
+                  }
+                },
+                {
+                  "id": "prs",
+                  "type": "block",
+                  "content": {
+                    "mod": "pr-panel",
+                    "props": {
+                      "reveal": {
+                        "panel": "panel",
+                        "stack": "panel-body",
+                        "child": "prs"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "git",
+                  "type": "block",
+                  "content": {
+                    "mod": "git-graph"
+                  }
+                }
+              ],
+              "active": "inspector",
+              "header": {
+                "content": {
+                  "mod": "stack-tabs",
+                  "props": {
+                    "stack": "panel-body",
+                    "labels": {
+                      "files": "Files",
+                      "inspector": "Inspector",
+                      "changes": "Changes",
+                      "prs": "Pull requests",
+                      "git": "Git graph"
+                    },
+                    "sync_panels": true,
+                    "icons": {
+                      "files": "files",
+                      "inspector": "gauge",
+                      "changes": "file-diff",
+                      "prs": "git-pull-request",
+                      "git": "history"
+                    },
+                    "panel": "panel"
+                  }
+                },
+                "height": 42
+              }
+            }
+          ],
+          "size": {
+            "px": 440
+          },
+          "min": 300,
+          "max": 900,
+          "background": "chrome"
+        }
+      ],
+      "divider": {
+        "width": 1,
+        "color": "border"
+      }
+    },
+    {
+      "id": "status-row",
+      "type": "row",
+      "children": [
+        {
+          "id": "usage",
+          "type": "block",
+          "content": {
+            "mod": "usage-bar"
+          },
+          "size": {
+            "weight": 1
+          }
+        },
+        {
+          "id": "restore",
+          "type": "block",
+          "content": {
+            "mod": "agent-restore",
+            "props": {
+              "block": "restore"
+            }
+          },
+          "size": {
+            "px": 1
+          }
+        },
+        {
+          "id": "light-icon",
+          "type": "block",
+          "content": {
+            "mod": "light-icon"
+          },
+          "size": {
+            "px": 1
+          }
+        },
+        {
+          "id": "worktrees",
+          "type": "block",
+          "content": {
+            "mod": "worktrees",
+            "props": {
+              "view": "pill"
+            }
+          },
+          "size": {
+            "px": 250
+          }
+        },
+        {
+          "id": "ports",
+          "type": "block",
+          "content": {
+            "mod": "ports"
+          },
+          "size": {
+            "px": 48
+          }
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "status-plus"
+          },
+          "size": {
+            "px": 330
+          }
+        }
+      ],
+      "size": {
+        "px": 28
+      },
+      "background": "chrome",
+      "resizable": false
+    }
+  ],
+  "background": "canvas",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "resizable": false,
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "link_handlers": [
+    "editor-links"
+  ],
+  "toast": "agent-toast"
+}

@@ -1,0 +1,91 @@
+{
+  "layout": "focus",
+  "workspace.panels": [
+    "files"
+  ],
+  "ranch.panels": [
+    "files",
+    "inspector",
+    "changes",
+    "prs",
+    "git"
+  ],
+  "agents.sort": "grouped",
+  "sidebar.width": 268,
+  "frame.welcomed": "finished",
+  "agent-usage.forecastSchedule": [
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ],
+    [
+      [
+        0,
+        120
+      ],
+      [
+        660,
+        1440
+      ]
+    ]
+  ],
+  "agent-usage.collectDevcontainers": false,
+  "agent-usage.simpleMode": false,
+  "agent-usage.modeRevision": 4
+}

@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Team map",
+  "overlay": { "kind": "window", "width": 1000, "height": 660 }
+}

@@ -1,15 +1,30 @@
 ---
 name: handoff
-description: Hand the current conversation off to another Claude Code session — one this skill launches, or one you name — as a brief in the conversation, not a file.
-argument-hint: "[session name, or 'recent'] — blank launches a new session"
+description: Pass a short handoff brief to a new or existing chat from Codex in the ChatGPT desktop app, or to another Claude Code session.
+argument-hint: "[chat or session name, or 'recent'] — blank starts a new chat or session"
 disable-model-invocation: true
 ---
 
 Hand this session's work to another session so it can carry on. Compose a brief
-from the conversation, say it here, and pass it to the other session. Reference
-existing artifacts — plan, spec, ADR, PR, diff — by path or URL; the brief adds
-only what they don't capture. Redact secrets: API keys, passwords, tokens,
-personal data.
+from the conversation and pass it to the other session. Reference existing
+artifacts — plan, spec, ADR, PR, diff — by path or URL; the brief adds only what
+they don't capture. Redact secrets: API keys, passwords, tokens, personal data.
+
+Don't print the brief in this session, whichever destination it goes to: the
+user reads it in the other one. Print it here only when it couldn't be
+delivered, so it isn't lost.
+
+Open the brief with the date and time you wrote it, and tell the next session
+that every claim was true then but may have moved on: check branches, PRs and
+issues before acting on them. A brief to a running session can land well after
+it was written.
+
+## ChatGPT desktop app
+
+When invoked as `$handoff` in Codex in the ChatGPT desktop app, read
+[chatgpt-desktop.md](chatgpt-desktop.md) before composing the brief: it
+replaces items 4–5 of the brief and both modes below. Use the modes below
+outside the app, or when the user asks for a Claude Code destination.
 
 ## The brief
 
@@ -33,27 +48,37 @@ artifacts — assume it will read them.
 ## Mode 1 — launch a new session (default)
 
 Bare `/handoff`, or an argument naming what to focus on (anything that isn't a
-session name or "recent"). This session's environment picks the launcher: Orca
-when `TERM_PROGRAM` is `Orca` or `ORCA_WORKSPACE_ID` is set, otherwise
-`claude --bg`. Orca stays running while the user works in VS Code, so whether
-Orca is running says nothing about where they are.
+session name or "recent"). This session's environment picks the launcher. Take
+the first that matches:
 
-In Orca, read [orca.md](orca.md) before composing the brief: it replaces the
-sign-off and the launch below.
+1. Herdr, when `HC_TERMINAL_ID` is set and `TERM_PROGRAM` is `ghostty`. Check
+   both: an app started from a Herdr terminal can inherit `HC_TERMINAL_ID`.
+2. Orca, when `TERM_PROGRAM` is `Orca` or `ORCA_WORKSPACE_ID` is set.
+3. Otherwise `claude --bg`.
 
-Otherwise launch a background session in the current repo:
+Herdr and Orca stay running while the user works in VS Code, so whether either
+is running says nothing about where they are.
 
-    claude --bg --name "<short slug>" "$(cat <<'EOF'
+In Herdr, read [herdr.md](herdr.md) before composing the brief; in Orca, read
+[orca.md](orca.md). Each replaces the sign-off and the launch below.
+
+Otherwise launch a background session in the repo the remaining work belongs
+to: the current repo by default, or another repo when the plan's next step
+lives there (dashboard work handed off from a backend session, say). That
+repo's own instructions and hooks then load. Run this launch and the terminal
+script below from that repo's root, because both take their directory from it:
+
+    (cd <target repo root> && claude --bg --name "<short slug>" "$(cat <<'EOF'
     <brief>
     EOF
-    )"
+    )")
 
 The quoted heredoc keeps newlines and backticks intact. Launch straight away —
 the new session pauses on its worktree question, and the user answers it by
 attaching. Then open a terminal attached to it, using the id `claude --bg`
 printed:
 
-    ~/.claude/skills/handoff/open-terminal.sh <id> "<short slug>"
+    (cd <target repo root> && ~/.claude/skills/handoff/open-terminal.sh <id> "<short slug>")
 
 Pass the same slug given to `--name`; it becomes the tab's title.
 
@@ -72,5 +97,5 @@ An argument that names a session, or says "recent" / "the open one". Run
 that's busy (the message interrupts it), an offline Remote Control peer (won't
 arrive until it reconnects), or a cloud session (can't reply).
 
-Show the user the brief and the target, wait for approval, then `SendMessage`
-the brief to that session.
+Name the target and say in one line what the brief covers, wait for approval,
+then `SendMessage` the brief to that session.

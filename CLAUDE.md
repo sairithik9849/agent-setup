@@ -15,8 +15,6 @@ Development environment is **macOS with zsh**.
 
 ## Workflow Rules
 
-- **Plan before multi-file or UI changes.** Before editing more than one file, or anything visible in the UI, enter Plan Mode and present a plan via ExitPlanMode: files to modify, the change in each, existing behavior to preserve. Auto mode doesn't exempt this. Why: the plan is where misheard instructions and design calls get caught before code exists, and its file is what `/handoff` points at.
-  - One approval per plan: a `/handoff` session or subagent carrying out an approved plan implements it directly, and returns to Plan Mode only when the work needs files or behavior the plan didn't name.
 - **Analysis requests are not edit requests.** A question, a pasted spec, or "what would happen if…" is not authorization to touch files. Acknowledge and analyze first; start editing only after an explicit go-ahead (e.g. "do it", "yes", "go ahead").
 - **Inventory existing interactions before integrating new components.** Before adding any component into an area that already has hover effects, animations, or pointer behavior, list every existing interaction and state explicitly how each will be preserved or intentionally changed.
 - **No silent regressions.** Never revert styling, classes, or behavior to an earlier version as a side effect. If existing styles or behavior must change, say so explicitly.

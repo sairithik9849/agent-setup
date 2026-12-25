@@ -1,55 +1,71 @@
 # claude-code-setup
 
-The durable, hand-authored layer of my [Claude Code](https://claude.com/claude-code) config — global instructions, settings, statusline, and a handful of custom skills. Everything here is symlinked back into `~/.claude` so Claude Code picks it up exactly as if it lived there directly, because it does — the real files just happen to live in this repo instead.
+A backup of my [Claude Code](https://claude.com/claude-code) and [Herdr](https://herdr.dev) setup.
 
-Session transcripts, memory, caches, and installed plugin/marketplace clones are **not** here on purpose — see [What's not tracked](#whats-not-tracked).
+The live files are in `~/.claude`, `~/.agents` and `~/.config`. This repo holds copies. There is no sync script. I ask Claude to sync or restore, and Claude follows the steps below.
 
-## How the symlinks work
+## Sync this repo from the live files
 
-Real content lives in this repo. `~/.claude` holds symlinks pointing here, and Claude Code follows them transparently — including files that hardcode their own `~/.claude` path, like `model-chat/model_chat.py`, which `SKILL.md` invokes as `python3 /Users/sai/.claude/skills/model-chat/model_chat.py`. That path still resolves because the symlink makes it the same file.
+This repo is public. `CLAUDE.local.md`, which is not committed, lists what to strip from the copies. If that file is missing, stop and ask me.
 
-## Recreating the links
+1. Copy these from `~/.claude` to the repo root: `CLAUDE.md`, `settings.json`, `keybindings.json`, `statusline-command.sh`, `statusline-selftest.sh`, `subagent-statusline.sh`, `hooks/`, `mods/`, `themes/` and `skills/`. Skip `mods/*/.claude-plugin/types`, `skills/.trash` and `skills/synced`.
+2. Copy `~/.agents/skills` to `agents/skills`, and `~/.agents/.skill-lock.json` to `agents/skill-lock.json`. Keep symlinks as symlinks.
+3. Run `git log -1` in both clones under `~/.agents/sources` and update the commits listed under [Skill sources](#skill-sources). If a clone has local edits, tell me.
+4. From `~/.config/herdr-app`, copy these to `herdr/app`:
+   - `keys.json` and `settings.json`
+   - every layout and mod that has no entry in `installed.json`, because Herdr installs the others itself
+   - `icons`, `teams`, `requesters`, `agent-session-hook.py` and `shell-accounts.sh` from `ranch/`
+   - `files-plus`, `pr-panel` and `agent-inspector` from `data/`
+5. In every mod, skip `*.d.ts`, `jsconfig.json` and `__pycache__`.
+6. Update the keys already in `herdr/shared-preferences.json` from `~/.config/herdr-app/shared.json`. The rest of that file is runtime state.
+7. Copy `~/.config/herdr-core/templates` to `herdr/herdr-core-templates`, and `~/.claude/herdr-status-snapshot.py` to `herdr/`.
+8. If a new mod came from someone else's repo, add its license under `herdr/licenses`.
+9. Strip what `CLAUDE.local.md` lists, then search every changed file for tokens, email addresses and project names.
+10. Show me what changed, commit, and ask before pushing.
 
-On a fresh machine, or if a symlink ever gets deleted by accident:
+Never copy `~/.config/herdr-app/ranch/accounts`, `ranch/accounts.json`, `~/.zshrc`, session transcripts or plugin caches.
 
-```bash
-git clone https://github.com/sairithik9849/claude-code-setup.git ~/claude-code-setup
-REPO=~/claude-code-setup
-CLAUDE=~/.claude
+## Restore on a new Mac
 
-ln -s "$REPO/CLAUDE.md"              "$CLAUDE/CLAUDE.md"
-ln -s "$REPO/settings.json"          "$CLAUDE/settings.json"
-ln -s "$REPO/statusline-command.sh"  "$CLAUDE/statusline-command.sh"
+Before copying over a file that already exists, show me the difference.
 
-for skill in grill-me fan-out-fan-in model-chat stochastic-multi-agent-consensus; do
-  ln -s "$REPO/skills/$skill" "$CLAUDE/skills/$skill"
-done
-```
+1. If the username is not `sai`, replace `/Users/sai` in `settings.json`, `statusline-selftest.sh` and `skills/model-chat/SKILL.md`.
+2. Install the Xcode command line tools, `jq` and `node`. The status lines and several Herdr mods need them.
+3. Copy the root files and folders from sync step 1 to `~/.claude`.
+4. Copy `agents/skills` to `~/.agents/skills`, and `agents/skill-lock.json` to `~/.agents/.skill-lock.json`.
+5. Clone both [skill sources](#skill-sources). Then check that every symlink in `~/.claude/skills` and `~/.agents/skills` resolves.
+6. Start Claude Code. It reinstalls the plugins that `settings.json` lists.
+7. Install Herdr with `curl -fsSL https://releases.herdr.dev/app/install.sh | sh`. It goes in `~/Applications`, where the light icon mod looks for it. Open it once, wait for the welcome screen, and quit it.
+8. Copy the contents of `herdr/app` into `~/.config/herdr-app`, without deleting what is there.
+9. Merge the preferences while Herdr is closed:
 
-## Adding something new
+   ```bash
+   cd ~/.config/herdr-app
+   jq -s '.[0] * .[1]' shared.json ~/claude-code-setup/herdr/shared-preferences.json > shared.json.new
+   mv shared.json.new shared.json
+   ```
 
-Move the real file/folder into this repo, then symlink it back to where Claude Code expects it — same pattern as above:
+10. Copy `herdr/herdr-core-templates` to `~/.config/herdr-core/templates`, and `herdr/herdr-status-snapshot.py` to `~/.claude`.
+11. Add the line in `herdr/zshrc-line.sh` to `~/.zshrc`.
+12. For notifications that open the agent when clicked, clone [herdr-ranch](https://github.com/allen-hsu/herdr-ranch) and run `integrations/notifier/build.sh`. Do not run its `install.sh`, which would overwrite the restored mods.
+13. Open Herdr. Run `herdr-app status` and `herdr-app check` on each mod. Both should report no errors.
 
-```bash
-mv ~/.claude/skills/some-new-skill ~/claude-code-setup/skills/some-new-skill
-ln -s ~/claude-code-setup/skills/some-new-skill ~/.claude/skills/some-new-skill
-```
+On 2026-12-25, Claude tested opening Herdr, steps 8 to 10 and step 13 in a separate home folder, with herdr-app 0.1.21 and hc 0.1.23.
 
-Then `git add`, commit, push whenever you feel like it.
+### What I have to do by hand
 
-## Syncing
+- Sign in to Claude Code, Codex, GitHub and the accounts in Herdr.
+- Set `GITHUB_PERSONAL_ACCESS_TOKEN`, `LINEAR_API_KEY` and `SUPABASE_ACCESS_TOKEN` in `~/.zshrc`.
+- Copy `CLAUDE.local.md` and the private files it lists from the old Mac. `settings.json` blocks the claude.ai connectors for Linear, Supabase, Railway, Slack, Loops and Wispr Flow, because a private plugin replaces them.
+- Clone project repos and add the sidebar folders in Herdr again.
 
-Fully manual — no hooks, no auto-commit. Editing `~/.claude/CLAUDE.md` edits this repo's `CLAUDE.md` directly (it's the same file via symlink), so changes show up under `git status` here with no copying step. Push just what you want, when you want:
+## Skill sources
 
-```bash
-cd ~/claude-code-setup
-git add CLAUDE.md        # or whatever you actually changed
-git commit -m "..."
-git push
-```
+Most skills are symlinks into two git clones.
 
-## What's not tracked
+- [mattpocock/skills](https://github.com/mattpocock/skills) goes in `~/.agents/sources/matt-pocock`, at commit `4cf254eb8ad1036500595515332f8b3030c25cce`.
+- [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) goes in `~/.agents/sources/pstack`, at commit `843f044e93e711ab78a4dbbf617570ca0873f676`.
 
-- **`projects/`, `sessions/`, `history.jsonl`, `file-history/`, `shell-snapshots/`, `paste-cache/`** — session transcripts and runtime state. This repo is public; these should never end up in it.
-- **`plugins/`** — clones of marketplace repos (`claude-plugins-official`, `ponytail`), fully reproducible from the `enabledPlugins`/`extraKnownMarketplaces` keys already in `settings.json`. Re-fetched automatically by Claude Code.
-- **Third-party skills** (`banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`, `ui-ux-pro-max`, `stop-slop`) — downloaded packs (a bulk "claudekit" design bundle, and `stop-slop` by Hardik Pandya), not authored here. Re-obtainable from their original sources; no reason to vendor them into this repo.
+## Other people's work
+
+Most of the Herdr mods come from [herdr-ranch](https://github.com/allen-hsu/herdr-ranch) and [herdr-powertools](https://github.com/stefanoginella/herdr-powertools), some with my changes. Both use the Apache License 2.0. Their licenses are in `herdr/licenses`, and the licenses for copied skills are in `agents/licenses`.
