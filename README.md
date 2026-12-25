@@ -1,4 +1,4 @@
-# claude-code-setup
+# agent-setup
 
 A backup of my [Claude Code](https://claude.com/claude-code) and [Herdr](https://herdr.dev) setup.
 
@@ -44,7 +44,7 @@ Before copying over a file that already exists, show me the difference.
 
    ```bash
    cd ~/.config/herdr-app
-   jq -s '.[0] * .[1]' shared.json ~/claude-code-setup/herdr/shared-preferences.json > shared.json.new
+   jq -s '.[0] * .[1]' shared.json ~/agent-setup/herdr/shared-preferences.json > shared.json.new
    mv shared.json.new shared.json
    ```
 
